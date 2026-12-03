@@ -217,19 +217,19 @@
     bhyt: {
       topic: "bhyt",
       riskLevel: "safe",
-      riskLabel: "HƯỚNG DẪN AN TOÀN",
-      title: "Đi Khám BHYT & Đi Lại Tiết Kiệm",
-      summary: "Mang đúng giấy tờ và đi đúng tuyến giúp bạn được quỹ BHYT chi trả 80–100% viện phí.",
+      riskLabel: "QUY TRÌNH 6 BƯỚC BHYT",
+      title: "6 Bước Đi Khám BHYT & Đi Lại Tiết Kiệm",
+      summary: "Làm theo đúng 6 bước để đi khám một mình nhanh gọn, được BHYT chi trả 80–100%.",
       points: [
-        "Giấy tờ nhanh nhất: CCCD gắn chip + app VssID hoặc VNeID mức 2.",
-        "Khám đúng nơi đăng ký ban đầu trên thẻ được hưởng 80% BHYT ngoại trú.",
-        "Khám trái tuyến ngoại trú BV tuyến tỉnh/TW thường KHÔNG được BHYT trả.",
-        "Làm vé tháng xe buýt sinh viên (~135k/tháng) + dùng app BusMap / Tìm Buýt."
+        "B1–B2: Chuẩn bị CCCD / VNeID / thẻ BHYT → Lấy STT ở quầy đăng ký đúng khoa.",
+        "B3–B4: Tìm phòng khám và chờ số → Vào khám và đóng tiền tạm ứng/đồng chi trả.",
+        "B5–B6: Đi xét nghiệm, lấy kết quả và quay lại phòng khám (nếu có) → Đóng tiền lấy thuốc.",
+        "Lưu ý tuyến: Khám đúng nơi ĐK ban đầu hưởng 80%; nếu cần lên BV lớn hãy xin Giấy chuyển tuyến."
       ],
       actions: [
-        "Cài sẵn app VssID và kiểm tra nơi đăng ký khám chữa bệnh ban đầu.",
-        "Nếu cần lên BV lớn (Chợ Rẫy, Bạch Mai...), tới nơi ĐK ban đầu xin Giấy chuyển tuyến.",
-        "Tránh xe ôm chèo kéo ở cổng bến xe; luôn kiểm tra biển số xe công nghệ trước khi lên."
+        "1. Chuẩn bị giấy tờ (CCCD, VNeID hoặc thẻ BHYT) + kiểm tra nơi ĐK ban đầu.",
+        "2. Lấy STT ở quầy đăng ký đúng khoa → tìm phòng khám và chờ số.",
+        "3. Khám & đóng tiền → đi xét nghiệm, quay lại phòng khám đọc kết quả (nếu có) → đóng tiền lấy thuốc."
       ],
       template: ""
     },
@@ -706,9 +706,9 @@
   const READY_POSTERS = [
     {
       slug: "di-kham-bhyt",
-      shortTitle: "Đi khám BHYT (4 bước)",
+      shortTitle: "Đi khám BHYT (6 bước)",
       staticSrc: "posters/bhyt-infographic.jpg",
-      filename: "poster-di-kham-bhyt.jpg"
+      filename: "poster-di-kham-bhyt-6-buoc.jpg"
     },
     {
       slug: "so-cuu-nua-dem",

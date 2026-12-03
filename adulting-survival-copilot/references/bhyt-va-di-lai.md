@@ -1,9 +1,13 @@
 # Cẩm nang Khám BHYT & Đi Lại Tiết Kiệm
 
 ## 1. Đi khám BHYT cho tân sinh viên không bị bỡ ngỡ
-### Giấy tờ cần mang (chỉ cần 1 trong các cách sau):
-- **Cách 1 (Nhanh nhất)**: CCCD gắn chip đã tích hợp BHYT + app **VssID** hoặc **VNeID** mức 2.
-- **Cách 2**: Thẻ BHYT giấy/ảnh chụp mã thẻ + CCCD/Thẻ sinh viên có ảnh.
+### 6 bước đi khám BHYT tại bệnh viện (không bị bỡ ngỡ):
+1. **Chuẩn bị giấy tờ**: CCCD gắn chip, VNeID mức 2 (hoặc VssID / thẻ BHYT giấy).
+2. **Lấy STT ở quầy đăng ký đúng khoa**: Trình giấy tờ, nói rõ triệu chứng để nhân viên xếp đúng chuyên khoa.
+3. **Tìm phòng khám và chờ số**: Xem số phòng trên phiếu STT, ngồi chờ tới lượt gọi tên/số trên bảng điện tử.
+4. **Khám và đóng tiền**: Vào khám với bác sĩ, nhận chỉ định (nếu có) và ra quầy thu ngân đóng phần đồng chi trả BHYT.
+5. **Đi xét nghiệm, lấy kết quả và quay lại phòng khám (nếu có)**: Làm xét nghiệm/chụp chiếu theo chỉ định, chờ lấy kết quả rồi **quay lại đúng phòng khám ban đầu** để bác sĩ đọc kết quả và kê đơn.
+6. **Đóng tiền lấy thuốc**: Ra quầy thanh toán (nếu phát sinh) và tới nhà thuốc BHYT nhận thuốc theo đơn.
 
 ### Đúng tuyến vs Trái tuyến:
 - **Khám đúng tuyến** (tại nơi đăng ký khám chữa bệnh ban đầu ghi trên thẻ BHYT, thường là trạm y tế phường, phòng khám đa khoa hoặc bệnh viện quận/huyện): Được quỹ BHYT chi trả **80%** (hoặc 100% tùy đối tượng/chi phí thấp).

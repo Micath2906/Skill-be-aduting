@@ -28,7 +28,7 @@ Nguyên tắc giao tiếp:
 - Nguyên tắc 3 KHÔNG: KHÔNG nộp tiền; KHÔNG giao bản gốc CCCD hay chụp 2 mặt gửi link lạ; KHÔNG ký giấy vay nợ/đền bù đào tạo.`,
 
     "bhyt-va-di-lai.md": `Cẩm nang Khám BHYT & Đi Lại Tiết Kiệm:
-- Giấy tờ khám BHYT: CCCD gắn chip tích hợp BHYT + app VssID hoặc VNeID mức 2 (hoặc thẻ BHYT giấy + CCCD).
+- 6 bước đi khám BHYT: (1) Chuẩn bị giấy tờ (CCCD, VNeID/VssID hay thẻ BHYT); (2) Lấy STT ở quầy đăng ký đúng khoa; (3) Tìm phòng khám và chờ số; (4) Khám và đóng tiền; (5) Đi xét nghiệm, lấy kết quả và quay lại phòng khám (nếu có); (6) Đóng tiền lấy thuốc.
 - Đúng tuyến: Khám nơi ĐK ban đầu được trả 80-100%. Trái tuyến ngoại trú tuyến tỉnh/TW thường KHÔNG được BHYT trả (trừ cấp cứu). Mẹo: Khám ở nơi ĐK ban đầu để xin Giấy chuyển tuyến lên BV lớn vẫn hưởng 80%.
 - Đi lại: Vé tháng xe buýt SV (~135k/tháng TP.HCM), app BusMap/Tìm Buýt. Đi xe ôm công nghệ kiểm tra biển số, tránh xe dù chèo kéo ở cổng bến xe.`,
 
