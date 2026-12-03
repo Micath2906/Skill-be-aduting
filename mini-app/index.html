@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lá Chắn Sinh Tồn 18+ | Adulting Survival Copilot</title>
+  <meta name="description" content="Trợ lý 1 chạm cho tân sinh viên tự lập: soi bẫy cọc trọ, việc làm lừa đảo, khám BHYT, sơ cứu nửa đêm, chia ngân sách 3 hũ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Lá Chắn Sinh Tồn 18+</h1>
+          <div id="modePill" class="mode-pill">
+            <span class="mode-dot"></span>
+            <span id="modeLabel">Offline Rule Engine</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="openSettingsBtn" class="icon-btn" type="button" title="Cài đặt AI API Key">
+        <span>⚙️</span>
+        <span>API Key</span>
+      </button>
+    </header>
+
+    <!-- Main Body -->
+    <main class="main-content">
+      <div class="hero-note">
+        <strong>Không sợ bị chê "gà mờ".</strong> Dán tin nhắn, chụp ảnh hợp đồng trọ/toa thuốc hoặc chọn nhanh tình huống bên dưới để kiểm tra trong 3 giây.
+      </div>
+
+      <!-- Quick 1-Tap Scenarios -->
+      <section aria-label="Tình huống nhanh">
+        <p class="section-label">Chạm 1 lần — Tra cứu tức thì</p>
+        <div class="quick-grid">
+          <button class="quick-btn" type="button" data-topic="rent">
+            <span class="quick-title">🏠 Soi bẫy cọc trọ</span>
+            <span class="quick-sub">Hợp đồng, điện nước, cọc giữ chỗ</span>
+          </button>
+          <button class="quick-btn" type="button" data-topic="job">
+            <span class="quick-title">💼 Việc làm lừa đảo</span>
+            <span class="quick-sub">Thu phí đồng phục, giữ CCCD</span>
+          </button>
+          <button class="quick-btn" type="button" data-topic="bhyt">
+            <span class="quick-title">🏥 Khám BHYT & Đi lại</span>
+            <span class="quick-sub">Đúng tuyến, VssID, vé xe buýt</span>
+          </button>
+          <button class="quick-btn" type="button" data-topic="firstaid">
+            <span class="quick-title">🩺 Sơ cứu nửa đêm</span>
+            <span class="quick-sub">Sốt cao, bỏng nhẹ, pha Oresol</span>
+          </button>
+          <button class="quick-btn span-2" type="button" data-topic="budget">
+            <div>
+              <div class="quick-title">💰 Chia ngân sách 3 hũ (3–5 triệu/tháng)</div>
+              <div class="quick-sub">Công thức 65% Sinh tồn · 20% Học tập · 15% Dự phòng</div>
+            </div>
+            <span style="font-size:18px;font-weight:800;color:var(--accent);">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Multimodal Input Composer -->
+      <section class="composer-card" aria-label="Quét văn bản và hình ảnh">
+        <textarea
+          id="userInput"
+          class="composer-input"
+          placeholder="Dán đoạn hợp đồng trọ, tin nhắn tuyển dụng, triệu chứng sức khỏe, hoặc nhập số tiền/tháng (VD: 4.2 triệu)..."
+        ></textarea>
+
+        <div id="imagePreviewWrap" class="image-preview-wrap hidden">
+          <img id="imagePreview" alt="Ảnh đính kèm" />
+          <div class="image-preview-meta">
+            <div style="font-weight:700;color:var(--ink);">Ảnh đã sẵn sàng phân tích</div>
+            <div id="imageInfoText">Hỗ trợ Vision AI khi có API Key</div>
+          </div>
+          <button id="removeImgBtn" class="remove-img-btn" type="button" aria-label="Xóa ảnh">×</button>
+        </div>
+
+        <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+        <input id="fileInput" type="file" accept="image/*" class="hidden" />
+
+        <div class="composer-actions">
+          <button id="cameraBtn" class="media-btn" type="button">📷 Chụp ảnh</button>
+          <button id="uploadBtn" class="media-btn" type="button">🖼️ Tải ảnh</button>
+          <button id="analyzeBtn" class="primary-btn" type="button">Quét ngay</button>
+        </div>
+      </section>
+
+      <!-- Results Feed -->
+      <section id="resultsFeed" class="results-feed" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- API Key Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="settingsTitle">⚙️ Cài đặt AI Đa Phương Thức</h2>
+        <button id="closeSettingsBtn" class="close-btn" type="button" aria-label="Đóng">×</button>
+      </div>
+      <p style="margin:0;font-size:13px;color:var(--ink-muted);">
+        Nhập API Key để bật phân tích AI thật (hỗ trợ đọc ảnh hợp đồng/toa thuốc). Nếu để trống, app tự chạy <strong>Smart Rule-Based Engine</strong> hoàn toàn offline.
+      </p>
+
+      <div class="field">
+        <label for="providerSelect">Nhà cung cấp AI</label>
+        <select id="providerSelect">
+          <option value="gemini">Google Gemini API (Khuyên dùng)</option>
+          <option value="openai">OpenAI-Compatible (GPT-4o-mini / Proxy)</option>
+        </select>
+      </div>
+
+      <div id="baseUrlField" class="field hidden">
+        <label for="baseUrlInput">Base URL (OpenAI-compatible)</label>
+        <input id="baseUrlInput" type="url" placeholder="https://api.openai.com/v1" />
+      </div>
+
+      <div class="field">
+        <label for="modelInput">Model</label>
+        <input id="modelInput" type="text" placeholder="gemini-2.5-flash" />
+      </div>
+
+      <div class="field">
+        <label for="apiKeyInput">API Key (lưu cục bộ trên trình duyệt)</label>
+        <input id="apiKeyInput" type="password" placeholder="Dán API Key tại đây..." autocomplete="off" />
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+        <button id="clearKeyBtn" class="secondary-btn" type="button">Dùng Offline</button>
+        <button id="saveKeyBtn" class="primary-btn" style="margin-left:0;" type="button">Lưu cài đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Poster 9:16 Modal -->
+  <div id="posterModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="posterTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="posterTitle">🖼️ Poster Bỏ Túi (9:16 Retina)</h2>
+        <button id="closePosterBtn" class="close-btn" type="button" aria-label="Đóng">×</button>
+      </div>
+      <div class="poster-canvas-wrap">
+        <canvas id="posterCanvas" width="1080" height="1920"></canvas>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
+        <span style="font-size:12px;color:var(--ink-muted);">Có sẵn mã QR trỏ về trang này để gửi group phòng trọ.</span>
+        <button id="downloadPosterBtn" class="primary-btn" style="margin-left:0;flex-shrink:0;" type="button">Tải ảnh PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="knowledge-bundle.js"></script>
+  <script src="qr.js"></script>
+  <script src="poster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
