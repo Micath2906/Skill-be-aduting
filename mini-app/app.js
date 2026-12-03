@@ -44,8 +44,13 @@
     imageInfoText: document.getElementById("imageInfoText"),
     removeImgBtn: document.getElementById("removeImgBtn"),
     analyzeBtn: document.getElementById("analyzeBtn"),
-    readyPostersStrip: document.getElementById("readyPostersStrip"),
+    chatScroll: document.getElementById("chatScroll"),
+    welcomeHero: document.getElementById("welcomeHero"),
     resultsFeed: document.getElementById("resultsFeed"),
+    openDrawerBtn: document.getElementById("openDrawerBtn"),
+    closeDrawerBtn: document.getElementById("closeDrawerBtn"),
+    drawerBackdrop: document.getElementById("drawerBackdrop"),
+    casesDrawer: document.getElementById("casesDrawer"),
     posterModal: document.getElementById("posterModal"),
     closePosterBtn: document.getElementById("closePosterBtn"),
     posterCanvas: document.getElementById("posterCanvas"),
@@ -492,12 +497,53 @@
     return parseAiJson(text);
   }
 
-  // --- 6. Render Result Card ---
+  // --- 6. Render Chat Bubbles & Result Card ---
+  const STATIC_POSTERS_BY_TOPIC = {
+    bhyt: {
+      staticSrc: "posters/bhyt-infographic.jpg",
+      filename: "poster-di-kham-bhyt-6-buoc.jpg"
+    },
+    firstaid: {
+      staticSrc: "posters/so-cuu-infographic.jpg",
+      filename: "poster-so-cuu-nua-dem.jpg"
+    },
+    rent: {
+      staticSrc: "posters/bay-coc-tro-infographic.jpg",
+      filename: "poster-soi-bay-coc-tro.jpg"
+    }
+  };
+
+  function scrollToBottom() {
+    if (!el.chatScroll) return;
+    requestAnimationFrame(() => {
+      el.chatScroll.scrollTop = el.chatScroll.scrollHeight;
+    });
+  }
+
+  function appendUserMessage(text, imageUrl) {
+    if (!text && !imageUrl) return;
+    const msg = document.createElement("div");
+    msg.className = "user-msg";
+    if (imageUrl) {
+      const img = document.createElement("img");
+      img.src = imageUrl;
+      img.alt = "Ảnh đính kèm";
+      msg.appendChild(img);
+    }
+    if (text) {
+      const p = document.createElement("div");
+      p.textContent = text;
+      msg.appendChild(p);
+    }
+    el.resultsFeed.appendChild(msg);
+    scrollToBottom();
+  }
+
   function renderResultCard(data, engineSource) {
     state.lastResult = data;
 
     const card = document.createElement("article");
-    card.className = "result-card";
+    card.className = "assistant-msg";
 
     const badgeClass =
       data.riskLevel === "danger"
@@ -532,17 +578,42 @@
         </div>`
       : "";
 
+    const staticPoster = STATIC_POSTERS_BY_TOPIC[data.topic];
+    let inlinePosterSrc = staticPoster ? staticPoster.staticSrc : null;
+    let inlinePosterName = staticPoster ? staticPoster.filename : `poster-${data.topic || "guide"}.png`;
+
+    if (!inlinePosterSrc && data.topic === "budget" && window.PosterGenerator) {
+      const offscreen = document.createElement("canvas");
+      window.PosterGenerator.render(offscreen, data);
+      inlinePosterSrc = offscreen.toDataURL("image/png");
+    }
+
+    const posterColumnHtml = inlinePosterSrc
+      ? `<div class="inline-poster-card">
+          <img class="inline-poster-thumb js-inline-thumb" src="${inlinePosterSrc}" alt="Poster minh họa" />
+          <div class="inline-poster-actions">
+            <button type="button" class="mini-pill-btn js-inline-view">Xem</button>
+            <button type="button" class="mini-pill-btn primary js-inline-save">Lưu</button>
+          </div>
+        </div>`
+      : "";
+
     card.innerHTML = `
       <div class="result-header">
         <span class="risk-badge ${badgeClass}">${escapeHtml(data.riskLabel)}</span>
         <span class="source-tag">${escapeHtml(engineSource)}</span>
       </div>
-      <h3 class="result-title">${escapeHtml(data.title)}</h3>
-      <p class="result-summary">${escapeHtml(data.summary)}</p>
-      ${budgetHtml}
-      ${pointsHtml ? `<div class="result-block-title">Điểm bất thường / Trọng tâm</div><ul class="result-list">${pointsHtml}</ul>` : ""}
-      ${actionsHtml ? `<div class="result-block-title">Việc cần làm ngay</div><ul class="result-list">${actionsHtml}</ul>` : ""}
-      ${templateHtml}
+      <div class="assistant-body-grid ${inlinePosterSrc ? "has-poster" : ""}">
+        <div>
+          <h3 class="result-title">${escapeHtml(data.title)}</h3>
+          <p class="result-summary">${escapeHtml(data.summary)}</p>
+          ${budgetHtml}
+          ${pointsHtml ? `<div class="result-block-title">Điểm bất thường / Trọng tâm</div><ul class="result-list">${pointsHtml}</ul>` : ""}
+          ${actionsHtml ? `<div class="result-block-title">Việc cần làm ngay</div><ul class="result-list">${actionsHtml}</ul>` : ""}
+          ${templateHtml}
+        </div>
+        ${posterColumnHtml}
+      </div>
       <div class="result-footer">
         <button type="button" class="secondary-btn accent-outline js-poster-btn">🖼️ Tạo Poster bỏ túi (9:16)</button>
         ${data.template ? `<button type="button" class="secondary-btn js-copy-btn">📋 Chép mẫu câu</button>` : ""}
@@ -550,6 +621,19 @@
     `;
 
     card.querySelector(".js-poster-btn").addEventListener("click", () => openPosterModal(data));
+
+    if (inlinePosterSrc) {
+      const openInline = () => openPosterModal(staticPoster ? staticPoster : data);
+      card.querySelector(".js-inline-thumb").addEventListener("click", openInline);
+      card.querySelector(".js-inline-view").addEventListener("click", openInline);
+      card.querySelector(".js-inline-save").addEventListener("click", () => {
+        const link = document.createElement("a");
+        link.download = inlinePosterName;
+        link.href = inlinePosterSrc;
+        link.click();
+      });
+    }
+
     const copyBtn = card.querySelector(".js-copy-btn");
     if (copyBtn) {
       copyBtn.addEventListener("click", async () => {
@@ -561,7 +645,8 @@
       });
     }
 
-    el.resultsFeed.prepend(card);
+    el.resultsFeed.appendChild(card);
+    scrollToBottom();
   }
 
   function escapeHtml(str) {
@@ -575,15 +660,22 @@
   // --- 7. Main Analyze Flow ---
   async function analyzeInput(overrideText) {
     const text = (typeof overrideText === "string" ? overrideText : el.userInput.value).trim();
-    const hasImage = Boolean(state.imageDataUrl);
+    const attachedImg = state.imageDataUrl;
+    const hasImage = Boolean(attachedImg);
     if (!text && !hasImage) {
       el.userInput.focus();
       return;
     }
 
+    appendUserMessage(text, attachedImg);
+    if (typeof overrideText !== "string") {
+      el.userInput.value = "";
+    }
+
     const hasKey = Boolean(state.config.apiKey && state.config.apiKey.trim().length > 6);
     el.analyzeBtn.disabled = true;
-    el.analyzeBtn.textContent = hasKey ? "Đang quét AI..." : "Đang phân tích...";
+    const sendLabel = el.analyzeBtn.querySelector("span");
+    if (sendLabel) sendLabel.textContent = hasKey ? "Đang quét..." : "Đang xử lý...";
 
     try {
       if (hasKey) {
@@ -597,12 +689,12 @@
         renderResultCard(offlineRes, "Offline Rule Engine");
       }
     } catch (err) {
-      // Never crash demo on API error -> graceful fallback
       const fallbackRes = runRuleEngine(text, hasImage);
       renderResultCard(fallbackRes, `Offline Fallback (AI lỗi: ${err.message})`);
     } finally {
+      clearImage();
       el.analyzeBtn.disabled = false;
-      el.analyzeBtn.textContent = "Quét ngay";
+      if (sendLabel) sendLabel.textContent = "Gửi";
     }
   }
 
@@ -669,18 +761,39 @@
 
     el.analyzeBtn.addEventListener("click", () => analyzeInput());
     el.userInput.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") analyzeInput();
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        analyzeInput();
+      }
     });
 
-    document.querySelectorAll(".quick-btn").forEach((btn) => {
+    function toggleDrawer(open) {
+      el.casesDrawer.classList.toggle("open", open);
+      el.drawerBackdrop.classList.toggle("open", open);
+      el.openDrawerBtn.setAttribute("aria-expanded", String(open));
+      el.casesDrawer.setAttribute("aria-hidden", String(!open));
+    }
+
+    el.openDrawerBtn.addEventListener("click", () => toggleDrawer(true));
+    el.closeDrawerBtn.addEventListener("click", () => toggleDrawer(false));
+    el.drawerBackdrop.addEventListener("click", () => toggleDrawer(false));
+
+    function openTopicGuide(topic, label) {
+      toggleDrawer(false);
+      if (label) appendUserMessage(label, null);
+      if (topic === "budget") {
+        const typed = extractBudgetVnd(el.userInput.value);
+        renderResultCard(buildBudgetResult(typed || 4000000), "Offline 3-Hũ Calculator");
+      } else if (PRESETS[topic]) {
+        renderResultCard({ ...PRESETS[topic] }, "Cẩm nang + Poster 1 chạm");
+      }
+    }
+
+    document.querySelectorAll(".drawer-item, .starter-chip").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const topic = btn.dataset.topic;
-        if (topic === "budget") {
-          const typed = extractBudgetVnd(el.userInput.value);
-          renderResultCard(buildBudgetResult(typed || 4000000), "Offline 3-Hũ Calculator");
-        } else if (PRESETS[topic]) {
-          renderResultCard({ ...PRESETS[topic] }, "Cẩm nang 1 chạm");
-        }
+        const titleEl = btn.querySelector(".drawer-item-title");
+        const label = titleEl ? titleEl.textContent.trim() : btn.textContent.trim();
+        openTopicGuide(btn.dataset.topic, label);
       });
     });
 
@@ -702,76 +815,8 @@
     });
   }
 
-  // --- 8b. Pre-built Ready-to-Save Pocket Posters (Illustrated Infographics) ---
-  const READY_POSTERS = [
-    {
-      slug: "di-kham-bhyt",
-      shortTitle: "Đi khám BHYT (6 bước)",
-      staticSrc: "posters/bhyt-infographic.jpg",
-      filename: "poster-di-kham-bhyt-6-buoc.jpg"
-    },
-    {
-      slug: "so-cuu-nua-dem",
-      shortTitle: "Sơ cứu nửa đêm (4 bước)",
-      staticSrc: "posters/so-cuu-infographic.jpg",
-      filename: "poster-so-cuu-nua-dem.jpg"
-    },
-    {
-      slug: "bay-coc-tro",
-      shortTitle: "Soi bẫy cọc trọ (4 bước)",
-      staticSrc: "posters/bay-coc-tro-infographic.jpg",
-      filename: "poster-soi-bay-coc-tro.jpg"
-    },
-    {
-      slug: "ngan-sach-3-hu",
-      shortTitle: "Chia ngân sách 3 hũ (4 triệu/tháng)",
-      data: buildBudgetResult(4000000)
-    }
-  ];
-
-  function renderReadyPosters() {
-    if (!el.readyPostersStrip) return;
-    el.readyPostersStrip.innerHTML = "";
-    const offscreen = document.createElement("canvas");
-
-    READY_POSTERS.forEach((item) => {
-      let thumbSrc = item.staticSrc;
-      let downloadName = item.filename || `poster-${item.slug}.png`;
-      if (!thumbSrc && item.data && window.PosterGenerator) {
-        window.PosterGenerator.render(offscreen, item.data);
-        thumbSrc = offscreen.toDataURL("image/png");
-      }
-
-      const card = document.createElement("div");
-      card.className = "ready-poster-card";
-      card.innerHTML = `
-        <img class="ready-poster-thumb" src="${thumbSrc}" alt="${escapeHtml(item.shortTitle)}" />
-        <div class="ready-poster-title">${escapeHtml(item.shortTitle)}</div>
-        <div class="ready-poster-actions">
-          <button type="button" class="mini-pill-btn js-view-ready">Xem</button>
-          <button type="button" class="mini-pill-btn primary js-save-ready">Lưu</button>
-        </div>
-      `;
-
-      const openView = () => openPosterModal(item.staticSrc ? item : item.data);
-      card.querySelector(".ready-poster-thumb").addEventListener("click", openView);
-      card.querySelector(".js-view-ready").addEventListener("click", openView);
-      card.querySelector(".js-save-ready").addEventListener("click", () => {
-        const link = document.createElement("a");
-        link.download = downloadName;
-        link.href = thumbSrc;
-        link.click();
-      });
-
-      el.readyPostersStrip.appendChild(card);
-    });
-  }
-
   // --- Init ---
   loadConfig();
   loadKnowledgeBase();
   bindEvents();
-  renderReadyPosters();
-  // Show a welcoming starter card on first load
-  renderResultCard({ ...PRESETS.rent }, "Cẩm nang 1 chạm");
 })();
