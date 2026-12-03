@@ -1,28 +1,30 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-type="software">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
   <title>Lá Chắn Sinh Tồn 18+ | Adulting Survival Copilot</title>
-  <meta name="description" content="Trợ lý 1 chạm cho tân sinh viên tự lập: soi bẫy cọc trọ, việc làm lừa đảo, khám BHYT, sơ cứu nửa đêm, chia ngân sách 3 hũ." />
+  <meta name="description" content="Trợ lý 1 chạm cho tân sinh viên tự lập: soi bẫy cọc trọ, việc làm lừa đảo, khám BHYT 6 bước, sơ cứu nửa đêm, chia ngân sách 3 hũ." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="topbar">
+  <!-- Sticky Editorial Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner container">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             <path d="m9 12 2 2 4-4"/>
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Lá Chắn Sinh Tồn 18+</h1>
+          <span class="brand-name">Lá Chắn Sinh Tồn 18+</span>
           <div id="modePill" class="mode-pill">
             <span class="mode-dot"></span>
             <span id="modeLabel">Offline Rule Engine</span>
@@ -30,88 +32,117 @@
         </div>
       </div>
 
-      <button id="openSettingsBtn" class="icon-btn" type="button" title="Cài đặt AI API Key">
-        <span>⚙️</span>
-        <span>API Key</span>
-      </button>
-    </header>
+      <nav class="topbar-actions" aria-label="Điều hướng nhanh">
+        <a href="#scannerSection" class="nav-link">Quét bẫy</a>
+        <a href="#postersSection" class="nav-link">Poster 9:16</a>
+        <button id="openSettingsBtn" class="icon-btn" type="button" title="Cài đặt AI API Key">
+          <span>⚙️</span>
+          <span>API Key</span>
+        </button>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Main Body -->
-    <main class="main-content">
-      <div class="hero-note">
-        <strong>Không sợ bị chê "gà mờ".</strong> Dán tin nhắn, chụp ảnh hợp đồng trọ/toa thuốc hoặc chọn nhanh tình huống bên dưới để kiểm tra trong 3 giây.
+  <main class="container page-main">
+    <!-- Editorial Hero -->
+    <section class="hero-block" data-enter>
+      <p class="eyebrow">CẨM NANG TỰ LẬP · TÂN SINH VIÊN 18–22</p>
+      <h1 class="hero-title">Không sợ bị chê "gà mờ" khi mới lên thành phố.</h1>
+      <p class="hero-sub">
+        Dán tin nhắn chủ trọ, chụp ảnh hợp đồng hoặc toa thuốc để quét rủi ro trong 3 giây — hoạt động mượt cả khi không có API Key.
+      </p>
+    </section>
+
+    <!-- 2-Column Editorial Workspace -->
+    <div class="workspace-grid">
+      <!-- Left Column: Quick Scenarios + Multimodal Scanner + Results -->
+      <div class="workspace-primary">
+        <section aria-label="Tình huống nhanh">
+          <p class="section-label">Chạm 1 lần — Tra cứu tức thì</p>
+          <div class="quick-grid">
+            <button class="quick-btn" type="button" data-topic="rent">
+              <span class="quick-title">🏠 Soi bẫy cọc trọ</span>
+              <span class="quick-sub">Hợp đồng, điện nước, cọc giữ chỗ</span>
+            </button>
+            <button class="quick-btn" type="button" data-topic="job">
+              <span class="quick-title">💼 Việc làm lừa đảo</span>
+              <span class="quick-sub">Thu phí đồng phục, giữ CCCD</span>
+            </button>
+            <button class="quick-btn" type="button" data-topic="bhyt">
+              <span class="quick-title">🏥 Khám BHYT 6 bước</span>
+              <span class="quick-sub">CCCD/VNeID, đúng tuyến, chuyển tuyến</span>
+            </button>
+            <button class="quick-btn" type="button" data-topic="firstaid">
+              <span class="quick-title">🩺 Sơ cứu nửa đêm</span>
+              <span class="quick-sub">Sốt cao, bỏng nhẹ, pha Oresol</span>
+            </button>
+            <button class="quick-btn span-2" type="button" data-topic="budget">
+              <div>
+                <div class="quick-title">💰 Chia ngân sách 3 hũ (3–5 triệu/tháng)</div>
+                <div class="quick-sub">Công thức 65% Sinh tồn · 20% Học tập · 15% Dự phòng</div>
+              </div>
+              <span class="quick-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Multimodal Input Composer -->
+        <section id="scannerSection" class="composer-card" aria-label="Quét văn bản và hình ảnh">
+          <div class="composer-head">
+            <span class="composer-kicker">Quét hợp đồng · Tin nhắn · Toa thuốc</span>
+            <span class="composer-hint">Hỗ trợ ảnh chụp &amp; văn bản</span>
+          </div>
+          <textarea
+            id="userInput"
+            class="composer-input"
+            placeholder="Dán đoạn hợp đồng trọ, tin nhắn tuyển dụng, triệu chứng sức khỏe, hoặc nhập số tiền/tháng (VD: 4.2 triệu)..."
+          ></textarea>
+
+          <div id="imagePreviewWrap" class="image-preview-wrap hidden">
+            <img id="imagePreview" alt="Ảnh đính kèm" />
+            <div class="image-preview-meta">
+              <div class="image-preview-title">Ảnh đã sẵn sàng phân tích</div>
+              <div id="imageInfoText">Hỗ trợ Vision AI khi có API Key</div>
+            </div>
+            <button id="removeImgBtn" class="remove-img-btn" type="button" aria-label="Xóa ảnh">×</button>
+          </div>
+
+          <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+          <input id="fileInput" type="file" accept="image/*" class="hidden" />
+
+          <div class="composer-actions">
+            <button id="cameraBtn" class="media-btn" type="button">📷 Chụp ảnh</button>
+            <button id="uploadBtn" class="media-btn" type="button">🖼️ Tải ảnh</button>
+            <button id="analyzeBtn" class="primary-btn" type="button">Quét ngay</button>
+          </div>
+        </section>
+
+        <!-- Results Feed -->
+        <section id="resultsFeed" class="results-feed" aria-live="polite"></section>
       </div>
 
-      <!-- Quick 1-Tap Scenarios -->
-      <section aria-label="Tình huống nhanh">
-        <p class="section-label">Chạm 1 lần — Tra cứu tức thì</p>
-        <div class="quick-grid">
-          <button class="quick-btn" type="button" data-topic="rent">
-            <span class="quick-title">🏠 Soi bẫy cọc trọ</span>
-            <span class="quick-sub">Hợp đồng, điện nước, cọc giữ chỗ</span>
-          </button>
-          <button class="quick-btn" type="button" data-topic="job">
-            <span class="quick-title">💼 Việc làm lừa đảo</span>
-            <span class="quick-sub">Thu phí đồng phục, giữ CCCD</span>
-          </button>
-          <button class="quick-btn" type="button" data-topic="bhyt">
-            <span class="quick-title">🏥 Khám BHYT & Đi lại</span>
-            <span class="quick-sub">Đúng tuyến, VssID, vé xe buýt</span>
-          </button>
-          <button class="quick-btn" type="button" data-topic="firstaid">
-            <span class="quick-title">🩺 Sơ cứu nửa đêm</span>
-            <span class="quick-sub">Sốt cao, bỏng nhẹ, pha Oresol</span>
-          </button>
-          <button class="quick-btn span-2" type="button" data-topic="budget">
+      <!-- Right Sticky Column: Pre-built Ready-to-Save Infographic Posters -->
+      <aside id="postersSection" class="workspace-aside" aria-label="Poster bỏ túi có sẵn">
+        <div class="aside-panel">
+          <div class="aside-head">
             <div>
-              <div class="quick-title">💰 Chia ngân sách 3 hũ (3–5 triệu/tháng)</div>
-              <div class="quick-sub">Công thức 65% Sinh tồn · 20% Học tập · 15% Dự phòng</div>
+              <p class="section-label" style="margin:0;">Poster bỏ túi có sẵn</p>
+              <p class="aside-sub">Lưu thẳng về máy hoặc gửi group phòng trọ</p>
             </div>
-            <span style="font-size:18px;font-weight:800;color:var(--accent);">→</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Multimodal Input Composer -->
-      <section class="composer-card" aria-label="Quét văn bản và hình ảnh">
-        <textarea
-          id="userInput"
-          class="composer-input"
-          placeholder="Dán đoạn hợp đồng trọ, tin nhắn tuyển dụng, triệu chứng sức khỏe, hoặc nhập số tiền/tháng (VD: 4.2 triệu)..."
-        ></textarea>
-
-        <div id="imagePreviewWrap" class="image-preview-wrap hidden">
-          <img id="imagePreview" alt="Ảnh đính kèm" />
-          <div class="image-preview-meta">
-            <div style="font-weight:700;color:var(--ink);">Ảnh đã sẵn sàng phân tích</div>
-            <div id="imageInfoText">Hỗ trợ Vision AI khi có API Key</div>
+            <span class="ratio-tag">9:16</span>
           </div>
-          <button id="removeImgBtn" class="remove-img-btn" type="button" aria-label="Xóa ảnh">×</button>
+          <div id="readyPostersStrip" class="poster-strip"></div>
         </div>
+      </aside>
+    </div>
+  </main>
 
-        <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
-        <input id="fileInput" type="file" accept="image/*" class="hidden" />
-
-        <div class="composer-actions">
-          <button id="cameraBtn" class="media-btn" type="button">📷 Chụp ảnh</button>
-          <button id="uploadBtn" class="media-btn" type="button">🖼️ Tải ảnh</button>
-          <button id="analyzeBtn" class="primary-btn" type="button">Quét ngay</button>
-        </div>
-      </section>
-
-      <!-- Pre-built Ready-to-Save Pocket Posters -->
-      <section aria-label="Poster bỏ túi có sẵn">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-          <p class="section-label" style="margin:0;">Poster bỏ túi có sẵn — Lưu ngay</p>
-          <span style="font-size:11px;color:var(--ink-muted);">9:16 · Kèm QR</span>
-        </div>
-        <div id="readyPostersStrip" class="poster-strip"></div>
-      </section>
-
-      <!-- Results Feed -->
-      <section id="resultsFeed" class="results-feed" aria-live="polite"></section>
-    </main>
-  </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Lá Chắn Sinh Tồn 18+ · Zero-Setup Web App</span>
+      <span class="footer-emergency">Khẩn cấp: <strong>115</strong> Cấp cứu · <strong>113</strong> Công an</span>
+    </div>
+  </footer>
 
   <!-- API Key Settings Modal -->
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -120,7 +151,7 @@
         <h2 id="settingsTitle">⚙️ Cài đặt AI Đa Phương Thức</h2>
         <button id="closeSettingsBtn" class="close-btn" type="button" aria-label="Đóng">×</button>
       </div>
-      <p style="margin:0;font-size:13px;color:var(--ink-muted);">
+      <p class="modal-desc">
         Nhập API Key để bật phân tích AI thật (hỗ trợ đọc ảnh hợp đồng/toa thuốc). Nếu để trống, app tự chạy <strong>Smart Rule-Based Engine</strong> hoàn toàn offline.
       </p>
 
@@ -147,7 +178,7 @@
         <input id="apiKeyInput" type="password" placeholder="Dán API Key tại đây..." autocomplete="off" />
       </div>
 
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+      <div class="modal-actions">
         <button id="clearKeyBtn" class="secondary-btn" type="button">Dùng Offline</button>
         <button id="saveKeyBtn" class="primary-btn" style="margin-left:0;" type="button">Lưu cài đặt</button>
       </div>
@@ -158,16 +189,16 @@
   <div id="posterModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="posterTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h2 id="posterTitle">🖼️ Poster Bỏ Túi (9:16 Retina)</h2>
+        <h2 id="posterTitle">🖼️ Poster Bỏ Túi (9:16)</h2>
         <button id="closePosterBtn" class="close-btn" type="button" aria-label="Đóng">×</button>
       </div>
       <div class="poster-canvas-wrap">
         <canvas id="posterCanvas" width="1080" height="1920"></canvas>
-        <img id="posterStaticImg" class="hidden" style="width:100%;max-width:290px;height:auto;aspect-ratio:9/16;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.15);" alt="Infographic Poster" />
+        <img id="posterStaticImg" class="hidden" alt="Infographic Poster" />
       </div>
-      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
-        <span style="font-size:12px;color:var(--ink-muted);">Có sẵn mã QR trỏ về trang này để gửi group phòng trọ.</span>
-        <button id="downloadPosterBtn" class="primary-btn" style="margin-left:0;flex-shrink:0;" type="button">Tải ảnh PNG</button>
+      <div class="modal-actions" style="justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;color:var(--ink-muted);">Tỉ lệ 9:16 chuẩn lưu điện thoại &amp; gửi Zalo.</span>
+        <button id="downloadPosterBtn" class="primary-btn" style="margin-left:0;flex-shrink:0;" type="button">Tải ảnh</button>
       </div>
     </div>
   </div>
