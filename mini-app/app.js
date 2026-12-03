@@ -44,6 +44,7 @@
     imageInfoText: document.getElementById("imageInfoText"),
     removeImgBtn: document.getElementById("removeImgBtn"),
     analyzeBtn: document.getElementById("analyzeBtn"),
+    readyPostersStrip: document.getElementById("readyPostersStrip"),
     resultsFeed: document.getElementById("resultsFeed"),
     posterModal: document.getElementById("posterModal"),
     closePosterBtn: document.getElementById("closePosterBtn"),
@@ -683,10 +684,86 @@
     });
   }
 
+  // --- 8b. Pre-built Ready-to-Save Pocket Posters ---
+  const READY_POSTERS = [
+    {
+      slug: "di-kham-bhyt",
+      shortTitle: "Các bước đi khám BHYT",
+      data: {
+        topic: "bhyt",
+        riskLevel: "safe",
+        riskLabel: "CẨM NANG BHYT",
+        title: "Các Bước Đi Khám BHYT Sinh Viên",
+        summary: "Chuẩn bị đúng giấy tờ và đi đúng tuyến để được BHYT chi trả 80–100%.",
+        points: [
+          "Mang CCCD gắn chip tích hợp BHYT + app VssID hoặc VNeID mức 2.",
+          "Kiểm tra nơi ĐK khám ban đầu trên app trước khi đi bệnh viện.",
+          "Khám đúng tuyến hưởng 80%; trái tuyến ngoại trú BV lớn thường tự trả 100%.",
+          "Cần lên tuyến trên: Khám ở nơi ĐK ban đầu trước để xin Giấy chuyển tuyến."
+        ],
+        actions: [
+          "Bước 1: Mở VssID/VNeID hoặc chuẩn bị CCCD + thẻ SV trước khi ra khỏi nhà.",
+          "Bước 2: Tới quầy tiếp nhận BHYT tại nơi ĐK ban đầu, lấy số thứ tự.",
+          "Bước 3: Khám, giữ kỹ đơn thuốc + hóa đơn + giấy chuyển tuyến (nếu có)."
+        ]
+      }
+    },
+    {
+      slug: "so-cuu-nua-dem",
+      shortTitle: "Sơ cứu nửa đêm (Sốt, Bỏng, Oresol)",
+      data: PRESETS.firstaid
+    },
+    {
+      slug: "checklist-xem-tro",
+      shortTitle: "Checklist soi bẫy cọc & xem trọ",
+      data: PRESETS.rent
+    },
+    {
+      slug: "ngan-sach-3-hu",
+      shortTitle: "Chia ngân sách 3 hũ (4 triệu/tháng)",
+      data: buildBudgetResult(4000000)
+    }
+  ];
+
+  function renderReadyPosters() {
+    if (!el.readyPostersStrip || !window.PosterGenerator) return;
+    el.readyPostersStrip.innerHTML = "";
+    const offscreen = document.createElement("canvas");
+
+    READY_POSTERS.forEach((item) => {
+      window.PosterGenerator.render(offscreen, item.data);
+      const dataUrl = offscreen.toDataURL("image/png");
+
+      const card = document.createElement("div");
+      card.className = "ready-poster-card";
+      card.innerHTML = `
+        <img class="ready-poster-thumb" src="${dataUrl}" alt="${escapeHtml(item.shortTitle)}" />
+        <div class="ready-poster-title">${escapeHtml(item.shortTitle)}</div>
+        <div class="ready-poster-actions">
+          <button type="button" class="mini-pill-btn js-view-ready">Xem</button>
+          <button type="button" class="mini-pill-btn primary js-save-ready">Lưu</button>
+        </div>
+      `;
+
+      const openView = () => openPosterModal(item.data);
+      card.querySelector(".ready-poster-thumb").addEventListener("click", openView);
+      card.querySelector(".js-view-ready").addEventListener("click", openView);
+      card.querySelector(".js-save-ready").addEventListener("click", () => {
+        const link = document.createElement("a");
+        link.download = `poster-${item.slug}.png`;
+        link.href = dataUrl;
+        link.click();
+      });
+
+      el.readyPostersStrip.appendChild(card);
+    });
+  }
+
   // --- Init ---
   loadConfig();
   loadKnowledgeBase();
   bindEvents();
+  renderReadyPosters();
   // Show a welcoming starter card on first load
   renderResultCard({ ...PRESETS.rent }, "Cẩm nang 1 chạm");
 })();
