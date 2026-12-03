@@ -49,6 +49,7 @@
     posterModal: document.getElementById("posterModal"),
     closePosterBtn: document.getElementById("closePosterBtn"),
     posterCanvas: document.getElementById("posterCanvas"),
+    posterStaticImg: document.getElementById("posterStaticImg"),
     downloadPosterBtn: document.getElementById("downloadPosterBtn")
   };
 
@@ -606,8 +607,20 @@
   }
 
   // --- 8. Poster Modal ---
+  let currentStaticPoster = null;
+
   function openPosterModal(data) {
-    window.PosterGenerator.render(el.posterCanvas, data);
+    if (data && data.staticSrc) {
+      currentStaticPoster = data;
+      el.posterCanvas.classList.add("hidden");
+      el.posterStaticImg.src = data.staticSrc;
+      el.posterStaticImg.classList.remove("hidden");
+    } else {
+      currentStaticPoster = null;
+      el.posterStaticImg.classList.add("hidden");
+      el.posterCanvas.classList.remove("hidden");
+      window.PosterGenerator.render(el.posterCanvas, data);
+    }
     el.posterModal.classList.add("open");
   }
 
@@ -678,45 +691,36 @@
 
     el.downloadPosterBtn.addEventListener("click", () => {
       const link = document.createElement("a");
-      link.download = `la-chan-sinh-ton-${Date.now()}.png`;
-      link.href = el.posterCanvas.toDataURL("image/png");
+      if (currentStaticPoster) {
+        link.download = currentStaticPoster.filename || "infographic-poster.jpg";
+        link.href = currentStaticPoster.staticSrc;
+      } else {
+        link.download = `la-chan-sinh-ton-${Date.now()}.png`;
+        link.href = el.posterCanvas.toDataURL("image/png");
+      }
       link.click();
     });
   }
 
-  // --- 8b. Pre-built Ready-to-Save Pocket Posters ---
+  // --- 8b. Pre-built Ready-to-Save Pocket Posters (Illustrated Infographics) ---
   const READY_POSTERS = [
     {
       slug: "di-kham-bhyt",
-      shortTitle: "Các bước đi khám BHYT",
-      data: {
-        topic: "bhyt",
-        riskLevel: "safe",
-        riskLabel: "CẨM NANG BHYT",
-        title: "Các Bước Đi Khám BHYT Sinh Viên",
-        summary: "Chuẩn bị đúng giấy tờ và đi đúng tuyến để được BHYT chi trả 80–100%.",
-        points: [
-          "Mang CCCD gắn chip tích hợp BHYT + app VssID hoặc VNeID mức 2.",
-          "Kiểm tra nơi ĐK khám ban đầu trên app trước khi đi bệnh viện.",
-          "Khám đúng tuyến hưởng 80%; trái tuyến ngoại trú BV lớn thường tự trả 100%.",
-          "Cần lên tuyến trên: Khám ở nơi ĐK ban đầu trước để xin Giấy chuyển tuyến."
-        ],
-        actions: [
-          "Bước 1: Mở VssID/VNeID hoặc chuẩn bị CCCD + thẻ SV trước khi ra khỏi nhà.",
-          "Bước 2: Tới quầy tiếp nhận BHYT tại nơi ĐK ban đầu, lấy số thứ tự.",
-          "Bước 3: Khám, giữ kỹ đơn thuốc + hóa đơn + giấy chuyển tuyến (nếu có)."
-        ]
-      }
+      shortTitle: "Đi khám BHYT (4 bước)",
+      staticSrc: "posters/bhyt-infographic.jpg",
+      filename: "poster-di-kham-bhyt.jpg"
     },
     {
       slug: "so-cuu-nua-dem",
-      shortTitle: "Sơ cứu nửa đêm (Sốt, Bỏng, Oresol)",
-      data: PRESETS.firstaid
+      shortTitle: "Sơ cứu nửa đêm (4 bước)",
+      staticSrc: "posters/so-cuu-infographic.jpg",
+      filename: "poster-so-cuu-nua-dem.jpg"
     },
     {
-      slug: "checklist-xem-tro",
-      shortTitle: "Checklist soi bẫy cọc & xem trọ",
-      data: PRESETS.rent
+      slug: "bay-coc-tro",
+      shortTitle: "Soi bẫy cọc trọ (4 bước)",
+      staticSrc: "posters/bay-coc-tro-infographic.jpg",
+      filename: "poster-soi-bay-coc-tro.jpg"
     },
     {
       slug: "ngan-sach-3-hu",
@@ -726,18 +730,22 @@
   ];
 
   function renderReadyPosters() {
-    if (!el.readyPostersStrip || !window.PosterGenerator) return;
+    if (!el.readyPostersStrip) return;
     el.readyPostersStrip.innerHTML = "";
     const offscreen = document.createElement("canvas");
 
     READY_POSTERS.forEach((item) => {
-      window.PosterGenerator.render(offscreen, item.data);
-      const dataUrl = offscreen.toDataURL("image/png");
+      let thumbSrc = item.staticSrc;
+      let downloadName = item.filename || `poster-${item.slug}.png`;
+      if (!thumbSrc && item.data && window.PosterGenerator) {
+        window.PosterGenerator.render(offscreen, item.data);
+        thumbSrc = offscreen.toDataURL("image/png");
+      }
 
       const card = document.createElement("div");
       card.className = "ready-poster-card";
       card.innerHTML = `
-        <img class="ready-poster-thumb" src="${dataUrl}" alt="${escapeHtml(item.shortTitle)}" />
+        <img class="ready-poster-thumb" src="${thumbSrc}" alt="${escapeHtml(item.shortTitle)}" />
         <div class="ready-poster-title">${escapeHtml(item.shortTitle)}</div>
         <div class="ready-poster-actions">
           <button type="button" class="mini-pill-btn js-view-ready">Xem</button>
@@ -745,13 +753,13 @@
         </div>
       `;
 
-      const openView = () => openPosterModal(item.data);
+      const openView = () => openPosterModal(item.staticSrc ? item : item.data);
       card.querySelector(".ready-poster-thumb").addEventListener("click", openView);
       card.querySelector(".js-view-ready").addEventListener("click", openView);
       card.querySelector(".js-save-ready").addEventListener("click", () => {
         const link = document.createElement("a");
-        link.download = `poster-${item.slug}.png`;
-        link.href = dataUrl;
+        link.download = downloadName;
+        link.href = thumbSrc;
         link.click();
       });
 
